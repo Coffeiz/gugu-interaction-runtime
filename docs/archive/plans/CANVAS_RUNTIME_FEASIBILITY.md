@@ -6,10 +6,10 @@
 
 关联文档：
 
-- [API.md](../../API.md)：Runtime Core API 参考
-- [INTEGRATION.md](../../INTEGRATION.md)：Runtime 接入流程
-- [integration/VUE.md](../../integration/VUE.md)：Vue DOM 生命周期适配
-- [DESIGN.md](../../DESIGN.md)：Runtime 内部职责和设计约束
+- [API.md](../../API_zh.md)：Runtime Core API 参考
+- [INTEGRATION.md](../../INTEGRATION_zh.md)：Runtime 接入流程
+- [integration/VUE.md](../../integration/VUE_zh.md)：Vue DOM 生命周期适配
+- [DESIGN.md](../../DESIGN_zh.md)：Runtime 内部职责和设计约束
 
 ## 一、目标与非目标
 

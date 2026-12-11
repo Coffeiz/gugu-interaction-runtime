@@ -4,7 +4,7 @@
 
 # Gugu Interaction Runtime
 
-<p><a href="./README_en.md">English</a></p>
+<p><a href="./README_zh.md">中文</a> · <kbd>English</kbd></p>
 
 <p>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-2ea44f.svg" alt="MIT License"></a>
@@ -15,71 +15,70 @@
 </p>
 
 <p>
-  <a href="./docs/API.md">API 参考</a> ·
-  <a href="./docs/INTEGRATION.md">接入指南</a> ·
-  <a href="./docs/integration/VUE.md">Vue 接入</a> ·
-  <a href="./docs/DESIGN.md">设计说明</a>
+  <a href="./docs/API.md">API Reference</a> ·
+  <a href="./docs/INTEGRATION.md">Integration Guide</a> ·
+  <a href="./docs/integration/VUE.md">Vue Integration</a> ·
+  <a href="./docs/DESIGN.md">Design Notes</a>
 </p>
 
-<p><em>面向看板、文件管理器和画布的框架无关交互 Runtime。</em></p>
+<p><em>A framework-agnostic interaction runtime for kanban boards, file managers, and canvases.</em></p>
 
-<p>把拖拽、布局联动、落地交接和节点连接交给 Runtime，让业务代码只需要声明对象与区域，并接收语义化 Action。</p>
+<p>Let the Runtime handle dragging, layout coordination, landing handoff, and node connections. Your application only needs to declare objects and surfaces, then consume semantic Actions.</p>
 
-<p>这是一个 Vibe Coding 项目，欢迎通过 Issue 或 Pull Request 反馈问题、提出建议和贡献改进。</p>
+<p>This is a Vibe Coding project. Issues, suggestions, and Pull Requests are welcome.</p>
 
 </div>
 
-## 使用案例
+## Use Cases
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="./docs/assets/kanban-drag-1.gif" width="100%" alt="看板跨列拖拽示例">
-      <h3>看板</h3>
-      <p>跨列移动、同列排序、分组布局与 FLIP 动画。适合项目看板、任务流和状态列。</p>
+      <img src="./docs/assets/kanban-drag-1.gif" width="100%" alt="Kanban cross-column drag example">
+      <h3>Kanban Board</h3>
+      <p>Cross-column movement, same-column sorting, grouped layouts, and FLIP animations for project boards, task flows, and status columns.</p>
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/assets/file-drag-1.gif" width="100%" alt="文件库拖拽示例">
-      <h3>文件库</h3>
-      <p>文件夹目标、面包屑、多选移动与网格/列表布局。适合文件树和资源管理器。</p>
+      <img src="./docs/assets/file-drag-1.gif" width="100%" alt="File manager drag example">
+      <h3>File Manager</h3>
+      <p>Folder targets, breadcrumbs, multi-selection, and grid/list layouts for file trees and resource managers.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="./docs/assets/canvas-drag-1.gif" width="100%" alt="画布自由落点拖拽示例">
-      <h3>画布自由落点</h3>
-      <p>支持画布缩放和自由坐标落地，适合白板、流程图和自由布局编辑器。</p>
+      <img src="./docs/assets/canvas-drag-1.gif" width="100%" alt="Canvas free-position drag example">
+      <h3>Freeform Canvas</h3>
+      <p>Canvas zooming and free-coordinate landing for whiteboards, flowcharts, and freeform layout editors.</p>
     </td>
     <td width="50%" valign="top">
-      <img src="./docs/assets/canvas-drag-2.gif" width="100%" alt="画布与抽屉跨容器拖拽示例">
-      <h3>画布跨容器拖拽</h3>
-      <p>支持画布与浮动抽屉之间的对象移动，并保持代理、落地和布局交接连续。</p>
+      <img src="./docs/assets/canvas-drag-2.gif" width="100%" alt="Cross-container drag between canvas and drawer">
+      <h3>Cross-Container Dragging</h3>
+      <p>Move objects between a canvas and a floating drawer while keeping proxy, landing, and layout handoff continuous.</p>
     </td>
   </tr>
 </table>
 
-## 核心能力
+## Core Capabilities
 
-| 场景 | 能力 |
+| Scenario | Capabilities |
 | --- | --- |
-| 看板 | 跨列移动、同列排序、分组展开/收起、Relative FLIP |
-| 文件库 | 文件夹和面包屑目标、多选拖拽、网格/列表布局 |
-| 画布 | 自由坐标落地、相机缩放、浮动 Surface、节点端口连接 |
-| 通用 | proxy、landing、regrab、Action、MotionController、VisualAdapter |
-| 框架 | 框架无关 Core、Vue composable、Vue/React DOM adapter |
+| Kanban | Cross-column movement, same-column sorting, group expand/collapse, relative FLIP |
+| File manager | Folder and breadcrumb targets, multi-selection dragging, grid/list layouts |
+| Canvas | Free-coordinate landing, camera zoom, floating surfaces, node-port connections |
+| General | Proxy, landing, regrab, Actions, MotionController, VisualAdapter |
+| Frameworks | Framework-agnostic Core, Vue composables, Vue/React DOM adapters |
 
-## 安装
+## Installation
 
 ```bash
 npm install gugu-interaction-runtime
 ```
 
-Runtime 不捆绑 Vue 或 React。使用 Vue 入口时，需要在应用中安装 Vue 3；React 和其他
-框架可以直接使用 Core API 或 DOM adapter。
+The Runtime does not bundle Vue or React. When using the Vue entry point, install Vue 3 in your application. React and other frameworks can use the Core API or the DOM adapter directly.
 
-## 30 秒接入
+## 30-Second Integration
 
-Runtime 的基本接入只有三步：注册对象、注册所在区域、监听 Action。
+Basic integration takes three steps: register an object, register its surface, and listen for Actions.
 
 ```ts
 import { runtime } from 'gugu-interaction-runtime'
@@ -111,28 +110,26 @@ const stop = runtime.onAction(action => {
 })
 ```
 
-业务层负责保存 Action 和更新 Store；Runtime 负责命中、代理、跟手、landing、FLIP、
-regrab 和清理。
+The application owns Actions and Store updates. The Runtime owns hit testing, proxies, pointer following, landing, FLIP, regrab, and cleanup.
 
-## 基本概念
+## Basic Concepts
 
 ```text
-Object     可被抓取、排序、移动或连接的对象
-Surface    对象所在的列表、文件夹、画布或其他布局区域
-Target     没有 Object 身份、但可以接收落点的语义目标
-Session    一次交互的生命周期
-Action     Runtime 输出给业务 Store 的交互结果
+Object     An item that can be grabbed, sorted, moved, or connected
+Surface    A list, folder, canvas, or other layout area containing objects
+Target     A semantic drop target without an Object identity
+Session    The lifecycle of one interaction
+Action     The interaction result emitted to the application Store
 ```
 
-Runtime 不持有项目、文件、权限或后端 API，只提供交互执行和视觉生命周期。
+The Runtime does not own projects, files, permissions, or backend APIs. It only provides interaction execution and visual lifecycle management.
 
-## Vue 接入
+## Vue Integration
 
-Vue 项目推荐使用独立入口。composable 会处理 DOM ref、响应式字段更新、组件卸载和
-generation 保护：
+Vue projects should use the dedicated entry point. The composables handle DOM refs, reactive field updates, component unmounting, and generation protection:
 
 ```ts
-// main.ts：在应用级注入 Runtime 实例
+// main.ts: provide the Runtime instance at the app level
 import { createApp } from 'vue'
 import { runtime } from 'gugu-interaction-runtime'
 import { runtimeInjectionKey } from 'gugu-interaction-runtime/vue'
@@ -142,7 +139,7 @@ createApp(App).provide(runtimeInjectionKey, runtime).mount('#app')
 ```
 
 ```ts
-// 业务组件：只声明对象、区域和 Action
+// Business component: declare objects, surfaces, and Action handling only
 import {
   useObject,
   useSurface,
@@ -160,12 +157,13 @@ const { elementRef } = useObject({
 useRuntimeAction(action => projectStore.applyInteraction(action))
 ```
 
-> `provideRuntime(runtime)` 注入的实例只对**子组件**可见。在同一个组件里先调用
-> `provideRuntime()` 再调用 `useObject()` / `useRuntimeAction()` 会抛出
-> `Vue Runtime provider is missing; call provideRuntime(runtime) in a parent component`。
-> 请把注入放在父组件，或者按上面的写法在 app 级注入。
+> An instance provided by `provideRuntime(runtime)` is only visible to **child**
+> components. Calling `provideRuntime()` and then `useObject()` /
+> `useRuntimeAction()` in the same component throws
+> `Vue Runtime provider is missing; call provideRuntime(runtime) in a parent component`.
+> Provide the Runtime in a parent component, or inject it at the app level as shown above.
 
-模板中将 `elementRef` 绑定到真实对象节点即可。浮动抽屉等复杂区域可以使用：
+Bind `elementRef` to the real object element in the template. Floating drawers and other complex areas can use:
 
 ```ts
 useSurface({
@@ -177,9 +175,9 @@ useSurface({
 })
 ```
 
-## React 与原生 DOM
+## React and Native DOM
 
-React 或其他框架可以使用相同的 Core 注册表，也可以用 DOM adapter 管理 callback ref：
+React and other frameworks can use the same Core registries or use the DOM adapter to manage callback refs:
 
 ```ts
 import { createReactRuntimeAdapter, runtime } from 'gugu-interaction-runtime'
@@ -189,34 +187,29 @@ dom.bindObject('project:123', cardElement)
 dom.bindSurface('column:active', columnElement)
 ```
 
-adapter 只负责 DOM 生命周期和布局 mutation，不注册业务语义，也不提交 Action。
+The adapter only manages DOM lifecycle and layout mutations. It does not register business semantics or submit Actions.
 
-## 常见使用场景
+## Common Patterns
 
-### Kanban 看板
+### Kanban Board
 
-注册 `project-card` Object 和 `project-column` Surface，使用 `grid` 布局。Runtime 会
-输出 `move`、`move-group` 或 `sort` Action，业务只需将结果映射到项目 Store。
+Register `project-card` Objects and `project-column` Surfaces with a `grid` layout. The Runtime emits `move`, `move-group`, or `sort` Actions; the application only needs to map the result to its project Store.
 
-### 文件库
+### File Manager
 
-文件夹卡可以同时注册为 Object 和 Target；没有 Object 身份的面包屑单独注册 Target。
-Runtime 不需要理解 `fileId` 或 `folderId`，文件权限、移动 API 和失败回滚由业务负责。
+A folder card can be registered as both an Object and a Target. A breadcrumb without an Object identity can be registered as a Target on its own. The Runtime does not need to understand `fileId` or `folderId`; file permissions, move APIs, and failure rollback remain in the application.
 
-### 画布
+### Canvas
 
-画布使用 `layout: 'free'`，通过 `Surface.camera` 提供缩放和原点，通过
-`resolveFreeLandingRect` 提供自由落点。节点连接使用 Object 上的 `node.ports`，
-Runtime 负责端口几何、命中、去重和连接生命周期，业务负责关系数据和绘制。
+Use `layout: 'free'`, provide zoom and origin through `Surface.camera`, and provide free-position landing through `resolveFreeLandingRect`. Node connections use `node.ports` on Objects. The Runtime handles port geometry, hit testing, deduplication, and connection lifecycle; the application owns relationship data and rendering.
 
-### 多选拖拽
+### Multi-Selection Dragging
 
-给 Object 设置 `selected` 后，抓取已选主对象会自动创建 Group Session，并输出
-`move-group` Action。叠牌视觉由 Runtime 默认提供，也可以用 `groupVisual` 覆盖。
+Set `selected` on Objects. Grabbing a selected primary object automatically creates a Group Session and emits a `move-group` Action. The Runtime provides stacked group visuals by default, and `groupVisual` can override them.
 
-## 视觉与运动定制
+## Visual and Motion Customization
 
-默认使用 `detach` 视觉策略和内置 MotionController。常用配置包括：
+The default visual strategy is `detach`, with a built-in MotionController. Common configuration includes:
 
 ```ts
 runtime.registerObjectType('file-item', {
@@ -239,40 +232,40 @@ runtime.configureMotion({
 })
 ```
 
-需要特殊代理或状态样式时，实现 `VisualAdapter`；业务负责颜色、阴影、圆角和内容
-结构，Runtime 负责 proxy 与真实节点之间的状态交接。
+For custom proxy or state visuals, implement `VisualAdapter`. The application owns colors, shadows, border radii, and content structure; the Runtime owns state handoff between the proxy and the real node.
 
-## Action 类型
+## Action Types
 
-Runtime 通过 `runtime.onAction()` 输出业务可消费的联合类型：
+The Runtime emits a discriminated union through `runtime.onAction()`:
 
-| Action | 用途 |
+| Action | Purpose |
 | --- | --- |
-| `move` | 单个对象移动到另一个 Surface |
-| `move-group` | 多个对象一起移动 |
-| `transfer` | 不携带排序位置的区域转移 |
-| `sort` | 同一 Surface 内调整顺序 |
-| `connection-create` | 创建两个 Node 端口之间的连接 |
-| `connection-delete` | 删除已登记连接 |
-| `connection-cancel` | 取消连接操作 |
+| `move` | Move one Object to another Surface |
+| `move-group` | Move multiple Objects together |
+| `transfer` | Transfer between areas without a sort position |
+| `sort` | Reorder within the same Surface |
+| `connection-create` | Create a connection between two Node ports |
+| `connection-delete` | Delete a registered connection |
+| `connection-cancel` | Cancel a connection interaction |
 
-## 设计边界
+## Design Boundaries
 
-- Runtime 不修改业务 Store，也不负责后端 API、权限和失败回滚。
-- 业务不应与 Runtime 同时控制同一节点的 `transform`、`height` 或 `transition`。
-- 代理由 Runtime 统一创建和清理，业务不应重复监听 pointer 或创建第二个代理。
-- 跨列表移动后真实对象可能是新 DOM 节点，节点本地状态应保存在业务数据中。
-- 不要从 `src/` 深层路径导入；使用包根入口或 `/vue` 子入口。
+- The Runtime does not modify the application Store or own backend APIs, permissions, or failure rollback.
+- The application should not control the same node's `transform`, `height`, or `transition` at the same time as the Runtime.
+- Proxies are created and cleaned up by the Runtime. The application should not add duplicate pointer listeners or create a second proxy.
+- After a cross-surface move, the real Object may be a new DOM node. Local node state should live in application data.
+- Do not import from deep `src/` paths. Use the package root or the `/vue` subpath.
 
-## 文档
+## Documentation
 
-- [Core API 参考](docs/API.md)
-- [接入指南](docs/INTEGRATION.md)
-- [Vue 接入指南](docs/integration/VUE.md)
-- [视觉策略参考](docs/VISUAL_STRATEGIES.md)
-- [设计目标](docs/DESIGN.md)
+- [Core API Reference](docs/API.md)
+- [Integration Guide](docs/INTEGRATION.md)
+- [Vue Integration Guide](docs/integration/VUE.md)
+- [Visual Strategies](docs/VISUAL_STRATEGIES.md)
+- [Design Goals](docs/DESIGN.md)
+- [Documentation index](docs/README.md)
 
-## 本地开发与验证
+## Local Development and Verification
 
 ```bash
 npm install
@@ -282,11 +275,10 @@ npm test
 npm run build:lib
 ```
 
-## 许可证
+## License
 
 [MIT](LICENSE)
 
-## 联系方式
+## Contact
 
-- Email：`coffeiz216@gmail.com`
-- QQ：`1005757597`
+- Email: `coffeiz216@gmail.com`

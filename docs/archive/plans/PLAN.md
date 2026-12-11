@@ -4,9 +4,9 @@
 > 验证“只注册 Object、Surface、Target 和 Action 即可接入业务”的 Runtime 契约。Gugu-web
 > 直接编译本仓库 `src/`，不经 npm 包或构建产物。
 
-设计动机见 [DESIGN.md](../../DESIGN.md)。本文件是具体的模块划分、目录结构和
+设计动机见 [DESIGN.md](../../DESIGN_zh.md)。本文件是具体的模块划分、目录结构和
 分阶段执行计划——写给自己看的架构/进度文档。如果你是要接入这套 Runtime
-的使用者，看 [API.md](../../API.md) 和 [INTEGRATION.md](../../INTEGRATION.md) 就够了，不用读这份。
+的使用者，看 [API.md](../../API_zh.md) 和 [INTEGRATION.md](../../INTEGRATION_zh.md) 就够了，不用读这份。
 
 ## 一、三层职责
 
@@ -126,7 +126,7 @@ Vue/React DOM 适配器、文件系统 Demo 和 `proxyLayout` API 均已进入�
 后续新增能力继续从独立分支开始，并通过 Demo 与浏览器回归验证；Gugu-web 文件页、
 画布和多选等业务迁移仍按阶段 2/3 的计划推进。
 Vue composable 适配层已经进入稳定接入路径，兼容基线与迁移边界见
-[Vue 接入指南](../../integration/VUE.md)。新业务优先使用 `useObject`、`useSurface`、
+[Vue 接入指南](../../integration/VUE_zh.md)。新业务优先使用 `useObject`、`useSurface`、
 `useTarget` 和 `useRuntimeAction`，`createVueRuntimeAdapter` 只作为旧接入面的过渡桥接。
 
 ### 阶段 0：本仓库内的最小骨架（demo，不接业务）
@@ -227,7 +227,7 @@ Object/Session 模型）——都是目前 demo 里"能跑，但没做全"的部
 - [x] `hitTest` 从 `kanbanDrag.ts`/`kanbanDragDetach.ts` 里的两份重复代码
       抽成公共的 `Hit` 模块；clone 与 detach 现在共享同一套命中语义
 
-这几项做完，[INTEGRATION.md](../../INTEGRATION.md) 里的 Core API 契约已经成立，
+这几项做完，[INTEGRATION.md](../../INTEGRATION_zh.md) 里的 Core API 契约已经成立，
 不再保留 `useObject`/`useSurface` 作为接入入口。`Motion`（速度延续、物理运动、飞行中重新瞄准目标）暂不在这批里，
 后续已在阶段 0.9.6 由 MotionController 和 Runtime 内置视觉策略完成，当前不再由
 业务 Demo 维护独立的落地动画入口。

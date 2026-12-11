@@ -4,8 +4,8 @@
 >
 > 本文针对需要“外壳尺寸动画 + 内容分组布局 + 内部滚动 + 拖拽落点可见性”协同工作的
 > 浮动 Surface，例如 Gugu-web 画布右侧项目抽屉。Core 的完整契约仍以
-> [INTEGRATION.md](../../INTEGRATION.md) 为准，Vue composable 的现有契约见
-> [VUE.md](../../integration/VUE.md)。
+> [INTEGRATION.md](../../INTEGRATION_zh.md) 为准，Vue composable 的现有契约见
+> [VUE.md](../../integration/VUE_zh.md)。
 
 ## 一、问题与目标
 
