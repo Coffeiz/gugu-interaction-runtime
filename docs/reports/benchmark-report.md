@@ -211,7 +211,7 @@ npm run benchmark -- --count 50,2000 --repetitions 3 --throttle 4,6 --interactio
 ## Runtime Layout FLIP telemetry
 
 > Runtime 内部观测；dnd-kit 不提供该 telemetry，因此不作实现间比较。每个拖拽样本记录 telemetry 发布计数的增量，并展示最后一笔已发布事务的字段快照；事务数是本次样本新增的发布笔数，不将末笔字段误称为整次交互总量。无新增事务记为 —，字段值为 0 则保留为 0。以下是 headless 合成 fixture 数据；真实页面与 headed 数据须分开呈现。
-> 这些计数用于解释参与者筛选和测量行为，不用于推导耗时优势。`grouped` 是未折叠基线，`folded-context` 才会折叠第 12 个月份，两者应在相同规模和节流条件下对照阅读。当前合成 fixture 未提供 `[data-scroll-viewport]`，因此 `offscreenSkipped=0` 不表示没有卡片被视口裁剪；视口裁剪路径未覆盖。
+> 这些计数用于解释参与者筛选和测量行为，不用于推导耗时优势。`grouped` 是未折叠基线，`folded-context` 才会折叠第 12 个月份，两者应在相同规模和节流条件下对照阅读。Runtime 合成 fixture 自 `66ae66d` 起在 surface 上提供 `[data-scroll-viewport]`（历史批次 B01 的 `a90d23a` 尚无该标记），视口裁剪路径已覆盖：`offscreenSkipped` 非零即表示有卡片落在视口外被排除；`offscreenSkipped=0` 只说明该条件下没有卡片被判为视口外（例如 canvas 的 `capturedCards=0`，参与者未进入视口判定），不表示裁剪未生效。
 > `candidateCards` / `capturedCards` / `eligibleCards` 是卡片参与者计数；`rangeSkipped`、`offscreenSkipped` 是筛选计数。`parentInheritedCardEvents` 汇总参与者继承跳过与 Relative FLIP 父级位移继承事件，并非去重卡片数。`measuredCardVisits`、`animatedCardEntries` 是处理/动画计划条目数，不是去重 DOM 卡片数；分组与叶子处理可能重复计入。`tinyDeltaSkipped` 汇总卡片与组元素的跳过事件；`animatedGroups` 是组元素条目数。
 > 本轮 6/9 对 grouped/folded-context 的末笔 telemetry 字段完全相同；其中 50 项档有 3/3 对存在细微差异，200 项及以上档位有 6/6 对完全相同。
 
@@ -297,6 +297,6 @@ npm run benchmark -- --count 50,2000 --repetitions 3 --throttle 4,6 --interactio
 
 ### 两个可定位的成本读数
 
-- canvas / 2000 / 6×：Runtime 的 commit 为 48.0 ms，dnd-kit 为 2.7 ms（仅列观测值，不作等功能胜负判断）。Runtime 末笔 FLIP telemetry 显示 candidateCards 1999.0、rangeSkipped 1999.0、measuredCardVisits 0.0、animatedCardEntries 0.0；即候选卡片全部被 range 跳过，测量 0、动画 0。
+- canvas / 2000 / 6×：Runtime 的 commit 为 48.0 ms，dnd-kit 为 2.7 ms（仅列观测值，不作等功能胜负判断）。Runtime 末笔 FLIP telemetry 显示 candidateCards 1999.0、rangeSkipped 1999.0、measuredCardVisits 0.0、animatedCardEntries 0.0。其中 `rangeSkipped` 等于 `candidateCards - capturedCards`，即这些候选在 capture 阶段未被捕获，而非被范围策略筛掉（`participantPlan` 的 `rangeSkipped` 与 `offscreenSkipped` 在该条件下均为 0）。原因：canvas surface 以 `layout: 'free'` 注册，同级卡片互不重排，自 `bfcdf7d` 起整体不进入 FLIP 参与者；canvas 落位动效走 free landing motion，不经过 FLIP，因此测量 0、动画 0 属预期。
 - flat / 2000 / same-list / 1×：eligibleCards 29.0、animatedCardEntries 29.0、rangeSkipped 2.0；该样本中参与者范围几乎覆盖全部 eligible 卡片。
 - 批次口径提示：B01（revision a90d23a）早于视口裁剪优化 `bc7862f`；其 flat/500/same-list/6× telemetry 的 offscreenSkipped 为 0.0、eligibleCards 为 497.0。B02（revision 66ae66d）的 flat/500/same-list/1× 对应值为 468.0 与 29.0。两行源码版本与节流条件均不同，不作为同条件前后对照。
