@@ -1,11 +1,11 @@
 {
   "name": "gugu-interaction-runtime",
-  "version": "3.0.9",
+  "version": "3.0.10",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Coffeiz/Gugu-interaction-runtime.git"
+    "url": "git+https://github.com/Coffeiz/gugu-interaction-runtime.git"
   },
   "main": "./dist-lib/index.js",
   "module": "./dist-lib/index.js",
