@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./docs/assets/Gugu-logo-colored.png" width="128" alt="Gugu Logo">
+<img src="./docs/assets/gugu-logo-colored.svg" width="128" alt="Gugu Logo">
 
 # Gugu Interaction Runtime
 
