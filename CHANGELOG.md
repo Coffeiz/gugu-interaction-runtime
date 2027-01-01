@@ -2,6 +2,16 @@
 
 维护规则见[发版规范](docs/RELEASE_zh.md#changelog-与-release-说明)。
 
+## v3.0.11 — 2027-01-01
+
+### Fixes
+
+- Keep centered list previews aligned while shrinking during pickup. Custom positioning and timing remain configurable.
+
+### 修复
+
+- 修复列表拖影抓起收窄时的横向漂移，保留自定义定位与动画时长、缓动配置。
+
 ## v3.0.8 — 2026-10-20
 
 ### 改进

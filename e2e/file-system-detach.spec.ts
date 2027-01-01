@@ -157,3 +157,34 @@ test('普通点击单卡不会打开多选工具栏，空白拖动可以框选�
   await expect(page.locator('.file-item.is-selected')).toHaveCount(0)
   await expect(page.getByRole('button', { name: '多选' })).toHaveCount(1)
 })
+
+test('列表拖影在收窄途中保持相对代理居中，松手后正常清理', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: '文件系统' }).click()
+  await page.getByRole('button', { name: 'detach' }).last().click()
+  await page.getByRole('button', { name: '列表', exact: true }).click()
+  const row = page.locator('[data-file-id="file:readme"][data-demo-list-layout="true"]')
+  await expect(row).toBeVisible()
+  const box = await row.boundingBox()
+  if (!box) throw new Error('没有文件行')
+  await page.mouse.move(box.x + 80, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 100, box.y + box.height / 2)
+  const preview = page.locator('[data-runtime-proxy-content="true"]')
+  const sample = await preview.evaluate(async element => {
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+    for (const motion of element.getAnimations()) {
+      motion.pause()
+      motion.currentTime = Number(motion.effect!.getTiming().duration) / 3
+    }
+    const parent = element.parentElement!.getBoundingClientRect()
+    const rect = element.getBoundingClientRect()
+    return { width: rect.width, offset: rect.left + rect.width / 2 - parent.left - parent.width / 2 }
+  })
+  expect(sample.width).toBeGreaterThan(320)
+  expect(sample.width).toBeLessThan(box.width)
+  expect(Math.abs(sample.offset)).toBeLessThan(2)
+  await preview.evaluate(element => element.getAnimations().forEach(animation => animation.play()))
+  await page.mouse.up()
+  await expect(page.locator('[data-runtime-proxy="true"]')).toHaveCount(0)
+})

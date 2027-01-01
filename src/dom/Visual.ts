@@ -286,8 +286,13 @@ export function createDragProxy(
   if (defaultDraggingGlassEnabled && options.glass !== false) applyDraggingGlassStyle(content)
   else setVisualBoxShadow(content, '0 12px 24px rgba(0,0,0,.18)')
   if (compact) content.dataset.runtimeCompact = 'true'
-  const compactDuration = compact?.duration ?? 200
-  const compactEasing = compact?.easing ?? 'cubic-bezier(.22,1,.36,1)'
+  // 宽度和 left 在同一坐标系插值。百分比 translateX 会随变化中的行宽二次缩放，
+  // 导致居中代理在过渡中途偏离指针。显式定位和内在尺寸保留原有契约。
+  const centeredLeft = compact && compact.left == null && compact.transform == null
+    ? `calc((100% - ${compact.width}) / 2)` : ''
+  const centered = centeredLeft && typeof CSS !== 'undefined' && CSS.supports('left', centeredLeft)
+  const compactDuration = compact?.duration ?? (centered ? 220 : 200)
+  const compactEasing = compact?.easing ?? (centered ? 'cubic-bezier(.25,.66,.39,1)' : 'cubic-bezier(.22,1,.36,1)')
   content.style.transition = `left ${compactDuration}ms ${compactEasing}, width ${compactDuration}ms ${compactEasing}, transform ${compactDuration}ms ${compactEasing}, grid-template-columns ${compactDuration}ms ${compactEasing}, box-shadow .15s ease, border-radius .15s ease, background-color .15s ease, opacity .15s ease`
   proxy.style.transition = 'transform .15s ease'
   // 逃出玻璃裁切（overflow:hidden / backdrop-filter 祖先）靠的就是这次重新
@@ -298,9 +303,9 @@ export function createDragProxy(
     if (proxy.isConnected && content.dataset.runtimePhase === 'grab-start') {
       content.dataset.runtimePhase = 'grabbing'
       if (compact) {
-        content.style.left = compact.left ?? '50%'
+        content.style.left = centered ? centeredLeft : compact.left ?? '50%'
         content.style.width = compact.width
-        content.style.transform = compact.transform ?? 'translateX(-50%)'
+        content.style.transform = centered ? 'translateX(0)' : compact.transform ?? 'translateX(-50%)'
         if (compact.gridTemplateColumns) content.style.gridTemplateColumns = compact.gridTemplateColumns
       }
     }
